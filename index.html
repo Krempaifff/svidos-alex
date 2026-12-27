@@ -49,6 +49,30 @@ h2{letter-spacing:-.05em}.primary{background:linear-gradient(120deg,#ed507f,#c81
 @keyframes passReveal{from{transform:translateY(45px) scale(.95);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:435px){.date-pass{padding:20px 23px 17px}.pass-stub:before{left:-33px}.pass-stub:after{right:-33px}.env{margin-top:71px}.pass-title{font-size:clamp(30px,10vw,47px)}}
 @media print{body{background:#fff!important;display:block}#sky,.pass-actions,.pass-back{display:none!important}main{margin:0 auto;width:105mm;max-width:100%}.date-pass{box-shadow:none;break-inside:avoid;animation:none;border:1px solid #f2b2c6;print-color-adjust:exact;-webkit-print-color-adjust:exact}article.pass-mode{padding:0}}
+/* Editorial romantic invitation, refreshed */
+body{background-image:radial-gradient(ellipse at 50% 4%,#fffdf7 0,transparent 55%),radial-gradient(circle at 8% 35%,#f9bbce77 0,transparent 38%),radial-gradient(circle at 94% 82%,#f6c0d777 0,transparent 42%);background-color:#fff0f1}
+article{padding-top:31px;background:linear-gradient(160deg,#fffefa,#fff8f5 78%);box-shadow:0 26px 90px #8c21452d,0 4px 14px #b73a6b12;border:1px solid #f0b8ca}
+.cap{letter-spacing:3px}.signature{font-size:15px;color:#ab5271;letter-spacing:.15px}
+.env{margin:70px auto 38px;box-shadow:0 24px 42px #9e22493b,0 3px 0 #941740;transform:rotate(-3deg);border-radius:9px}
+.env:before{background:linear-gradient(143deg,#f66e95 0%,#da2d62 48%,#b91b49 100%);filter:drop-shadow(0 -2px 2px #a00c403c)}
+.env:after{background:linear-gradient(160deg,#b31545,#e64d7c 82%);border-top:1px solid #ff8fad;filter:drop-shadow(0 7px 3px #77152e50)}
+.env .paper-slip{border:3px double #e8a6b6;background:linear-gradient(145deg,#fffef7,#fff3ec);font-size:11px}
+.env strong{width:64px;height:64px;line-height:58px;border:4px double #fb91a6;background:radial-gradient(circle at 35% 25%,#f9889c,#9b143a 70%);box-shadow:0 4px 10px #770f3e55,inset 0 0 0 2px #9c264a}
+.romance-art{margin:15px auto 6px;position:relative;border-radius:50%;background:radial-gradient(ellipse,#ffe2e7 0,transparent 69%);max-width:340px}
+.romance-art .art{height:clamp(145px,25vh,220px);margin:0 auto}
+.ask-title{margin:5px 0 0}.ask-eyebrow{color:#b66b80;font-size:9px;letter-spacing:2.4px;font-weight:700}
+.ask-title h2{font-size:clamp(30px,7vw,46px);line-height:1.04;color:#401324;margin-top:8px}
+.ask-title p{font-size:15px;line-height:1.55;margin-bottom:10px;max-width:300px}
+.answer-arena{height:146px;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#fde6ed 100%);border:1px solid #f4c7d6;box-shadow:inset 0 1px 0 #fff,0 6px 15px #9420490b}
+.answer-arena button{min-height:56px;border-radius:18px;font-size:17px;font-weight:700}
+#yesBtn{background:linear-gradient(120deg,#f75c8b,#cc1753);box-shadow:0 9px 18px #ca235c38}
+#noBtn{background:#fffafa;box-shadow:0 3px 9px #ad3e5c14;color:#aa5271}
+.dismiss{color:#85536a;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.options{gap:11px}.options button{border-radius:18px;min-height:88px;background:linear-gradient(145deg,#fff,#fff8f5);box-shadow:0 4px 9px #9f23500a}
+.options .on{background:linear-gradient(145deg,#ffe7f0,#ffe3e5);box-shadow:0 6px 15px #c92c6219,inset 0 0 0 1px #d83170}
+.pending-box{border:1px solid #edc9d4;background:#fff5f7;padding:12px;border-radius:15px;margin-top:14px;font-size:13px;color:#75445b}
+.pending-box button{margin-top:8px;width:100%}
+@media(max-width:435px){article{padding:30px 22px 28px}.env{width:96%;margin-top:65px}.answer-arena{height:148px}.answer-arena button{font-size:15px}}
 </style></head>
 <body><div id="sky" aria-hidden=true></div><main>
 
@@ -83,7 +107,7 @@ h2{letter-spacing:-.05em}.primary{background:linear-gradient(120deg,#ed507f,#c81
 </g></svg></template>
 <script>
 const guest=true;
-const config={"from":"Саша","to":"","q":"Пойдёшь со мной на свидание?","note":"Хочу провести вечер с тобой.\nТолько ты, я и никакой спешки.","yes":"Да, хочу! ♥","no":"Нет","date":"","time":"18:30","places":"У моря, В кино, В кофейню, На прогулку","food":"Пицца, Суши, Паста, Десерт, Бургеры, Сюрприз","theme":"","image":""};
+const config={"from":"","to":"","q":"Пойдёшь со мной на свидание?","note":"Хочу провести вечер с тобой.\nТолько ты, я и никакой спешки.","yes":"Да, хочу! ♥","no":"Нет","date":"","time":"18:30","places":"У моря, В кино, В кофейню, На прогулку","food":"Пицца, Суши, Паста, Десерт, Бургеры, Сюрприз","theme":"","image":""};
 
 const $=id=>document.getElementById(id),card=document.querySelector('article'),main=document.querySelector('main'),defaults={...config};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -112,7 +136,7 @@ function burst(n=26,x=innerWidth/2,y=innerHeight*.55){
 const art=()=>config.image?'<img class=photo alt="Фото для тебя" src="'+esc(config.image)+'">':$('cats').innerHTML;
 const cap=t=>'<div class=cap>'+t+'</div>';
 const btn=(id,t,c='primary wide')=>'<button class="'+c+'" id="'+id+'">'+t+'</button>';
-const signature=()=>'<div class=signature>'+val('from')+'</div>';
+const signature=()=>'<div class=signature>'+(config.from?esc(config.from):'С теплом, для тебя ♥')+'</div>';
 const on=(id,f)=>$(id).onclick=f;
 function show(html){
  document.body.className=config.theme;
@@ -122,12 +146,12 @@ function show(html){
 }
 function letter(){
  resetState();
- show(cap('Личная почта')+'<div class="env float" id=env><div class=paper-slip>ПРИГЛАШЕНИЕ<b>Для тебя</b><span>♥</span></div><strong>♥</strong></div><h2>'+(config.to?val('to')+', это тебе!':'У тебя письмо!')+'</h2><p>Внутри кое-что важное для нас двоих.</p>'+btn('open','Открыть конверт &nbsp; →','primary wide cta')+signature());
+ show(cap('Личное приглашение')+'<div class="env float" id=env role=button tabindex=0 aria-label="Открыть конверт"><div class=paper-slip>ПРИГЛАШЕНИЕ<b>Для тебя</b><span>♥</span></div><strong>♥</strong></div><h2>'+(config.to?val('to')+', это тебе!':'Это письмо для тебя')+'</h2><p>Есть кое-что, что хочется сказать именно тебе.</p>'+btn('open','Открыть конверт &nbsp; →','primary wide cta')+signature());
  const open=()=>{if($('open').disabled)return;$('open').disabled=true;$('env').className='env open';burst(15);setTimeout(ask,low?0:1050)};
- on('open',open);on('env',open);$('env').style.cursor='pointer'
+ on('open',open);on('env',open);$('env').style.cursor='pointer';$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};showPending()
 }
 function ask(){
- show(cap(config.to?'Для тебя, '+val('to'):'Только для тебя')+art()+'<h2>'+val('q')+'</h2><p>'+esc(config.note)+'</p><div class="answer-arena" id="arena">'+btn('yesBtn',val('yes'),'primary cta')+btn('noBtn',val('no'),'cta')+'</div><button id="dismiss" class="dismiss">Закрыть открытку</button>'+signature());
+ show(cap(config.to?'Для тебя, '+val('to'):'Маленький вопрос')+'<div class="romance-art">'+art()+'</div><div class="ask-title"><span class="ask-eyebrow">ОДИН ВЕЧЕР. ТОЛЬКО МЫ.</span><h2>'+val('q')+'</h2><p>'+esc(config.note)+'</p></div><div class="answer-arena" id="arena">'+btn('yesBtn',val('yes'),'primary cta')+btn('noBtn',val('no'),'cta')+'</div><button id="dismiss" class="dismiss">Закрыть открытку</button>'+signature());
  const arena=$('arena'),no=$('noBtn'),yes=$('yesBtn');
  let last=0;
  function evade(e,force=false){
@@ -184,14 +208,14 @@ function showPass(autoSend=false){
  card.classList.add('pass-mode');burst(55);on('printPass',()=>window.print());on('editPass',review);
  if(!preview){
   const fingerprint=JSON.stringify([state.date,state.time,state.place,state.food,state.comment]);
-  if(state.fingerprint!==fingerprint){state.fingerprint=fingerprint;state.id=undefined;state.delivered=false}
+  if(state.fingerprint!==fingerprint){if(state.id)clearPending(state.id);state.fingerprint=fingerprint;state.id=undefined;state.delivered=false}
   const b=$('send'),s=$('sendstatus'),edit=$('editPass');
   const sendAnswer=async()=>{
    if(state.delivered){b.disabled=true;b.textContent='Ответ отправлен ♥';s.textContent='Telegram подтвердил доставку.';return}
    if(b.disabled)return;
-   b.disabled=true;edit.disabled=true;b.textContent='Отправляю…';s.textContent='Отправляю выбранные данные в Telegram…';
+   b.disabled=true;edit.disabled=true;b.textContent='Отправляю…';s.textContent='Отправляю ответ в Telegram… Если связь прервётся, попробую снова автоматически.';
    try{await deliver();state.delivered=true;s.textContent='Telegram подтвердил доставку ♥';b.textContent='Ответ отправлен ♥'}
-   catch{b.disabled=false;b.textContent='Повторить отправку';s.textContent='Доставка ещё не подтверждена. Приёмник Telegram должен быть на связи. Нажми повторить, когда он открыт.'}
+   catch{b.disabled=false;b.textContent='Повторить отправку';s.textContent='Ответ ещё не доставлен. Зашифрованная копия сохранена на этом устройстве: можно повторить отправку сейчас или в следующий раз, когда откроешь открытку.'}
    finally{edit.disabled=false}
   };
   on('send',sendAnswer);if(autoSend||state.delivered)sendAnswer();
@@ -207,11 +231,16 @@ async function deliver(){
  const box=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',key));
 
  const payload=['D1',b64(box),b64(iv),b64(encrypted)].join('.');
+ const item={id:state.id,ack,payload,created:Date.now()};
+ savePending(item);await transmit(item,90000);clearPending(item.id);
+}
+async function transmit(item,limit){
+ const {id,ack,payload}=item;
  await new Promise((resolve,reject)=>{
  let stop=()=>{},retry,timer,republish,done=false;
  const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(retry);clearInterval(republish);stop();ok?resolve():reject(Error('Нет подтверждения Telegram'))};
- const connect=()=>{if(done)return;clearInterval(republish);stop=pipe(channel+'/ack/'+state.id,pub=>{const fire=()=>pub(channel+'/in',payload);fire();republish=setInterval(fire,4000)},(path,s)=>{if(s===ack)finish(true)},()=>{clearInterval(republish);if(!done)retry=setTimeout(connect,1200)})};
- timer=setTimeout(()=>finish(false),35000);connect();
+ const connect=()=>{if(done)return;clearInterval(republish);stop=pipe(channel+'/ack/'+id,pub=>{const fire=()=>pub(channel+'/in',payload);fire();republish=setInterval(fire,4000)},(path,s)=>{if(s===ack)finish(true)},()=>{clearInterval(republish);if(!done)retry=setTimeout(connect,1200)})};
+ timer=setTimeout(()=>finish(false),limit);connect();
  })
 }
 const broker='wss://broker.emqx.io:8084/mqtt',channel='vdvoem/v2440c94fc794b3c7745091508b6169aac1c40d6bb189e';
@@ -245,5 +274,19 @@ function pipe(path,ready,got,closed){
 }
 
 
+const OUTBOX_KEY='svidos-alex:encrypted-pending:v1';
+function pendingList(){
+ try{return JSON.parse(localStorage.getItem(OUTBOX_KEY)||'[]').filter(x=>x&&typeof x.payload==='string'&&typeof x.id==='string'&&typeof x.ack==='string'&&Date.now()-x.created<86400000).slice(-8)}catch{return []}
+}
+function savePending(item){
+ try{const v=pendingList().filter(x=>x.id!==item.id);v.push(item);localStorage.setItem(OUTBOX_KEY,JSON.stringify(v.slice(-8)))}catch{}
+}
+function clearPending(id){try{localStorage.setItem(OUTBOX_KEY,JSON.stringify(pendingList().filter(x=>x.id!==id)))}catch{}}
+function showPending(){
+ const items=pendingList();if(!items.length||preview)return;
+ const n=document.createElement('div');n.className='pending-box';n.innerHTML='<span>Есть неотправленный ответ с предыдущего визита.</span><button type="button" id="retryOld">Повторить доставку</button>';
+ card.querySelector('.stage')?.append(n);const b=n.querySelector('button');
+ b.onclick=async()=>{b.disabled=true;b.textContent='Проверяю связь…';try{for(const item of pendingList()){await transmit(item,90000);clearPending(item.id)}n.textContent='Ответ успешно доставлен ♥'}catch{b.disabled=false;b.textContent='Повторить доставку';n.querySelector('span').textContent='Приёмник пока не отвечает. Зашифрованный ответ сохранён на этом устройстве.'}};
+}
 if(guest)letter();
 </script></body></html>
