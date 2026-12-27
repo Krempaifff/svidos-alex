@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Давай вдвоём ♥ Для тебя</title>
+<style>
+*{box-sizing:border-box}body{--red:#c4304c;--ink:#462229;--bg:#ffe8e2;--paper:#fffcf3;--line:#eeccc5;--pink:#f49a9e;margin:0;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(90deg,#fff4 50%,transparent 50%),linear-gradient(#fff4 50%,transparent 50%);background-size:52px 52px;min-height:100svh;display:grid;align-items:center;transition:background-color .4s}body.lilac{--red:#824298;--bg:#e7d9f4;--pink:#c897db;--ink:#40234f;--line:#dfcde9;--paper:#fffbff}body.blue{--red:#2d6987;--bg:#cfe8f2;--ink:#193e57;--pink:#83b7d7;--paper:#fffef8;--line:#c5dae6}
+[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit;max-width:100%;min-width:0}button,.upload{border:none;background:var(--bg);color:var(--red);font-weight:650;padding:13px 20px;cursor:pointer;border-radius:100px;transition:transform .2s,box-shadow .2s;overflow-wrap:anywhere}button:hover,.upload:hover{transform:translateY(-2px);box-shadow:0 5px 12px #82212a16}button:active{transform:scale(.95)}button:disabled{opacity:.65;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.primary{background:var(--red);color:white;box-shadow:0 7px 14px #92243a20;position:relative;overflow:hidden}.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff5 50%,transparent 60%);animation:shine 5s infinite;pointer-events:none}main{z-index:1;position:relative;width:min(100% - 32px,490px);margin:35px auto}main.editing{width:min(1100px,100% - 52px);display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:7%;margin:40px auto}
+article{position:relative;border-radius:24px;background:var(--paper);box-shadow:0 20px 52px #7124231a,0 3px 0 #fff7ee,0 4px 2px #9333;padding:38px clamp(24px,5vw,47px) 35px;text-align:center;overflow-wrap:anywhere;isolation:isolate}
+article:before{content:"";position:absolute;inset:10px;border:1.5px dashed var(--pink);border-radius:17px;pointer-events:none;opacity:.84;z-index:-1}article:after{content:"";position:absolute;left:50%;top:-13px;width:108px;height:29px;background:repeating-linear-gradient(120deg,#fff4 0 5px,transparent 5px 10px),var(--pink);transform:translateX(-50%) rotate(-4deg);opacity:.78;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 65%,100% 100%,0 100%,2% 70%,0 45%,2% 22%)}
+h1,h2,h3,p{margin:0}h1,h2,h3,.word{font-family:Georgia,"Times New Roman",serif;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(41px,4.3vw,61px);margin:14px 0}h2{font-size:clamp(32px,5.8vw,43px);margin:12px 0 15px}h3{font-size:28px}em,.word{color:var(--red);font-style:italic}.word{font-size:25px;font-weight:bold}p,small{color:color-mix(in srgb,var(--ink),white 24%)}small{font-size:13px;display:block}p{margin:9px auto 20px;white-space:pre-line}.cap{font-size:11px;font-weight:750;letter-spacing:2.3px;text-transform:uppercase;color:var(--red)}.cap:before,.cap:after{content:"✦";padding:0 9px;letter-spacing:0}
+.art{display:block;width:100%;height:clamp(160px,29vh,255px);margin:12px auto 6px;overflow:visible}.photo{width:68%;height:210px;object-fit:cover;margin:22px auto 10px;transform:rotate(-3deg);border:8px solid white;box-shadow:0 4px 13px #66232625;border-radius:4px}.float{animation:bob 3.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.beat{animation:beat 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.stars{animation:glow 1.9s ease-in-out infinite alternate}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.wide{width:100%;margin:9px 0}.cta{padding:15px 12px;font-size:17px}.signature{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0 0;font:italic 18px Georgia;color:var(--red)}.signature:before,.signature:after{content:"";width:30px;height:1px;background:var(--pink)}.plain{background:none;padding:9px 12px;font-size:14px}.stage{animation:appear .47s ease-out}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 12px}.options button{padding:16px 6px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:17px;font-size:15px;color:var(--ink);position:relative}.options span{font-size:30px;display:block;margin-bottom:6px}.options .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--bg);color:var(--red)}.on:after{content:"✓";position:absolute;right:8px;top:3px}
+input,textarea,select{display:block;width:100%;border:1px solid var(--line);padding:11px 13px;border-radius:12px;background:#fffdfb;font-size:16px;font-weight:400;margin-top:5px}textarea{resize:vertical}label,summary{display:block;font-size:14px;text-align:left;font-weight:600;margin:12px 0}summary{cursor:pointer;color:var(--red);list-style:none}summary:after{content:" ＋";float:right}details[open] summary:after{content:" −"}details{border-top:1px solid var(--line)}aside{min-width:0}aside>section{background:var(--paper);border-radius:22px;padding:10px 23px 19px;margin:20px 0 14px;box-shadow:0 4px 22px #92243a0c}aside .row label{margin:5px 0 12px}.upload{display:inline-block;padding:9px 15px;margin:0}.calendar{margin:20px 0}.ticket{margin:18px 0;padding:12px 0;border-block:1px dashed var(--pink);text-align:left;white-space:pre-line;line-height:1.8;font-size:17px}.note{margin:10px auto 0;text-align:center}.note:empty{display:none}#sky{inset:0;position:fixed;overflow:hidden;pointer-events:none}i{position:absolute;color:var(--red);font-style:normal;animation:drift var(--d) linear infinite;bottom:-50px;opacity:.18}#sky i:nth-child(3n){filter:blur(2px)}.particle{position:fixed;pointer-events:none;color:var(--red);z-index:8;line-height:1}.env{position:relative;width:min(240px,85%);aspect-ratio:1.6;background:var(--red);margin:90px auto 36px;border-radius:13px;box-shadow:0 13px 22px #9332;transform:rotate(-6deg)}.env:before,.env:after,.env div{content:"";position:absolute;inset:0;border-radius:12px}.env:before{background:var(--pink);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);z-index:2}.env:after{background:color-mix(in srgb,var(--red) 50%,var(--pink));clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;z-index:3}.env div{background:var(--paper);inset:6%;font:50px Georgia;color:var(--red);padding:3px}.env strong{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);width:54px;line-height:54px;color:white;font-size:26px;box-shadow:0 2px 5px #7115}.open:after{transform:rotateX(180deg);transition:.45s;z-index:0}.open div{transform:translateY(-47%);transition:.5s .28s}.open strong{opacity:0;transition:.2s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}@keyframes glow{to{opacity:.25}}@keyframes beat{50%{transform:scale(1.13) rotate(-5deg)}}@keyframes appear{from{opacity:0;transform:translateY(14px)}}@keyframes drift{to{transform:translate(50px,-120vh) rotate(85deg)}}@keyframes shine{0%,70%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@media(max-width:835px){main.editing{display:flex;flex-direction:column;gap:35px;width:min(100% - 32px,490px);margin:24px auto}aside,article{width:100%}aside>section{padding:10px 16px 16px}}@media(max-width:435px){article{padding:35px 24px 30px}button{padding:12px 10px}.art{height:195px}.row{gap:7px}.cap{letter-spacing:1.4px}h2{font-size:34px}.cta{font-size:16px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#sky{display:none}}
+@media(min-width:836px) and (max-height:830px){main.editing{margin:22px auto}aside>section{margin:12px 0;padding:6px 20px 10px}h1{font-size:46px;margin:9px 0}aside p{margin:4px 0 10px}aside label,summary{margin:8px 0}aside .row label{margin:4px 0}aside input,aside textarea{padding:8px 11px}article{padding-top:29px;padding-bottom:25px}.signature{margin-top:15px}} 
+/* New invitation art direction */
+body{--red:#d83170;--ink:#361524;--bg:#fff1ef;--paper:#fffaf5;--pink:#f7b5cb;--line:#f0d4d6;background-image:radial-gradient(ellipse at 50% 10%,#fffdfb 0,transparent 52%),radial-gradient(ellipse at 15% 75%,#ffe1e9 0,transparent 54%),radial-gradient(ellipse at 95% 85%,#fbd8e1 0,transparent 45%);background-size:auto}
+article{border:1px solid #f3aeca;border-radius:31px;background:linear-gradient(145deg,#fffdf9,#fff7f3);box-shadow:0 23px 60px #8e204225,0 2px 0 #fff}
+article:before{border:1px solid #f5d8df;border-radius:24px}article:after{display:none}
+h2{letter-spacing:-.05em}.primary{background:linear-gradient(120deg,#ed507f,#c81b58)}
+.env{width:min(100%,320px);aspect-ratio:1.54;margin:75px auto 35px;background:linear-gradient(140deg,#b91849,#e74b79);border-radius:7px;perspective:700px;transform:none;box-shadow:0 20px 35px #97204336;isolation:isolate}
+.env:before{z-index:3;background:linear-gradient(135deg,#f35183 0%,#d51b59 50%,#e13c74 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:7px}
+.env:after{z-index:4;background:linear-gradient(165deg,#c51b55,#f65d8b);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:50% 0;filter:drop-shadow(0 5px 3px #7d18354f);transition:transform .65s cubic-bezier(.33,.03,.2,1)}
+.env .paper-slip{inset:9% 8%;z-index:2;background:linear-gradient(#fffdf9,#fff5ef);border:1px solid #f1bfd0;box-shadow:0 5px 10px #7b1c252b;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;font:600 10px/1.3 Arial;letter-spacing:2px;padding-bottom:10px;color:#8b3354;transition:transform .7s .24s cubic-bezier(.2,.7,.2,1)}
+.paper-slip b{font:italic 700 26px Georgia;letter-spacing:-1px;color:#bd245a;margin:8px 0}.paper-slip span{font-size:22px;color:#e53773}
+.env strong{z-index:5;background:radial-gradient(circle at 38% 30%,#ff8ba7,#b41d51 75%);width:54px;height:54px;line-height:50px;border:3px double #f78ca8;box-shadow:0 2px 7px #64142d6b;color:#ffe8e7}
+.env.open:after{transform:rotateX(180deg);z-index:1}.env.open .paper-slip{transform:translateY(-70%)}.env.open strong{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+.answer-arena{position:relative;height:138px;margin:16px 0 2px;border:1px solid #f6dce3;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#fff9f5,#fff0f3);touch-action:manipulation}
+.answer-arena button{position:absolute;width:calc(50% - 15px);min-height:48px;max-height:60px;white-space:nowrap;transform:none!important;transition:box-shadow .15s}
+#yesBtn{left:10px;top:12px;z-index:2}#noBtn{right:10px;top:12px;z-index:1;background:#fff7f6;border:1px solid #f3b5cb;color:#9f365b}
+.dismiss{font-size:12px;color:#a57181;box-shadow:none!important;background:none;margin-top:0;padding:5px 10px}
+.pass-mode{background:none;border:0;box-shadow:none;padding:0}.pass-mode:before{display:none}.pass-mode .stage{position:relative}
+.pass-back{position:absolute;z-index:-1;top:0;left:4%;right:4%;height:100px;background:linear-gradient(150deg,#f14c7c,#b91649);clip-path:polygon(0 0,100% 0,93% 100%,7% 100%);transform:translateY(-19px)}
+.date-pass{position:relative;isolation:isolate;margin:24px auto 10px;padding:21px 24px 18px;text-align:center;background:#fff9f4;border:1px solid #f2b2c6;border-radius:29px;box-shadow:0 14px 26px #7a254323;color:#391624;overflow:visible;animation:passReveal .8s cubic-bezier(.15,.7,.2,1)}
+.pass-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:2px;color:#d8326c;padding-bottom:12px;border-bottom:1px solid #f1d5d8;text-transform:uppercase}
+.pass-head span:last-child{font:bold 11px/1.3 monospace;letter-spacing:1px;color:#361524}
+.pass-tag{font-size:11px;color:#997982;letter-spacing:2.6px;text-transform:uppercase;margin:15px 0 10px;line-height:1.5}
+.pass-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,9.5vw,52px);line-height:.96;letter-spacing:-.06em;font-weight:900;margin:0;text-transform:uppercase;color:#361524}
+.pass-title em{display:block;font-style:italic;color:#d93472;letter-spacing:-.07em}
+.pass-sub{letter-spacing:2px;color:#906b77;font-size:11px;margin:15px 0 5px;text-transform:uppercase}
+.pass-heart{width:56px;height:56px;display:block;margin:2px auto 9px;fill:#e82d6d;animation:beat 2.7s infinite}
+.pass-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-block:1px solid #ecd1d5;text-align:left}
+.pass-field span{display:block;letter-spacing:2.5px;font-size:11px;color:#9d838a;text-transform:uppercase;margin-bottom:5px}
+.pass-field strong{font:700 clamp(17px,4.8vw,24px)/1.1 "Courier New",monospace;text-transform:uppercase;letter-spacing:-.5px;overflow-wrap:anywhere}
+.pass-program{padding:13px 0}.program-chip{display:inline-block;max-width:100%;margin:6px 0 2px;border:1px solid #f5a6c0;border-radius:99px;background:#fff0f3;color:#722440;padding:7px 14px;font-weight:600;font-size:13px;white-space:normal}.pass-menu{font-size:12px;color:#94727e;margin:5px 0 0;white-space:normal}
+.pass-stub{position:relative;border-top:2px dashed #f4d9db;margin-top:3px;padding:20px 0 0}.pass-stub:before,.pass-stub:after{content:"";position:absolute;top:-10px;width:18px;height:18px;background:#fce6e9;border-radius:50%;z-index:5}.pass-stub:before{left:-34px}.pass-stub:after{right:-34px}
+.pass-barcode{width:100%;height:57px;display:block;fill:#361524}.pass-foot{display:flex;justify-content:space-between;gap:8px;font:10px "Courier New",monospace;letter-spacing:1.1px;color:#80616d;text-transform:uppercase;margin-top:10px}
+.pass-actions{margin:10px auto 0;color:#d93472;font-size:14px}.pass-actions .primary{margin-top:12px}.pass-actions label{text-align:left}
+@keyframes passReveal{from{transform:translateY(45px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:435px){.date-pass{padding:20px 23px 17px}.pass-stub:before{left:-33px}.pass-stub:after{right:-33px}.env{margin-top:71px}.pass-title{font-size:clamp(30px,10vw,47px)}}
+@media print{body{background:#fff!important;display:block}#sky,.pass-actions,.pass-back{display:none!important}main{margin:0 auto;width:105mm;max-width:100%}.date-pass{box-shadow:none;break-inside:avoid;animation:none;border:1px solid #f2b2c6;print-color-adjust:exact;-webkit-print-color-adjust:exact}article.pass-mode{padding:0}}
+</style></head>
+<body><div id="sky" aria-hidden=true></div><main>
+
+<!--editor--><aside hidden>
+<div class=word>♥ &nbsp;Давай вдвоём</div><h1>Приглашение<br><em>на свидание</em></h1>
+<p>Собери открытку и отправь её одним файлом. Ответ придёт тебе в Telegram.</p>
+<section>
+<div class=row><label>От кого<input id=from maxlength=30></label><label>Для кого<input id=to maxlength=30 placeholder="Имя"></label></div>
+<label>Твой вопрос<input id=q maxlength=96></label>
+<label>Записка<textarea id=note rows=2 maxlength=160></textarea></label>
+<details><summary>Оформление и фото</summary><label>Палитра<select id=theme><option value="">Клубничный пломбир</option><option value=lilac>Лавандовый чай</option><option value=blue>Морской бриз</option></select></label>
+<label class=upload>Загрузить фото<input type=file id=photo accept="image/jpeg,image/png,image/webp" hidden></label> <button class=plain id=reset>Вернуть котиков</button>
+<div class=row><label>Согласие<input id=yes maxlength=24></label><label>Отказ<input id=no maxlength=24></label></div></details>
+<details><summary>Дата, места и блюда</summary><div class=row><label>Предложить дату<input type=date id=date></label><label>Время<input type=time id=time></label></div>
+<label>Куда пойдём? Через запятую<textarea id=places rows=2 maxlength=220></textarea></label><label>Что попробуем? Через запятую<textarea id=food rows=2 maxlength=220></textarea></label><small>До восьми вариантов в каждом списке. Дату и время можно будет изменить.</small></details>
+</section>
+<div class=row><button id=try>Посмотреть</button><button id=save class=primary>Скачать HTML ↓</button></div>
+<small id=msg class=note role=status>Бесплатно · Для ответов оставь приёмник Telegram открытым</small>
+</aside><!--end--><article aria-live="polite"></article></main>
+<template id="cats">
+<svg class="art" viewBox="0 0 360 242" aria-label="Два котёнка с любовным письмом" role="img">
+<defs>
+<path id="heart" d="M0 8C-34-18-10-28 0-16C12-33 32-12 0 8Z"></path>
+<g id="face" stroke="#4a2924" stroke-width="3.4" stroke-linecap="round" fill="none">
+<path d="M-30 1Q-25-7-20 1M20 1Q25-7 30 1M-8 9Q-5 15 0 9Q5 15 8 9"></path><path fill="#4a2924" d="M-2 6h4l-2 2z"></path>
+<g fill="#f79091" stroke="none"><ellipse cx="-35" cy="10" rx="10" ry="5"></ellipse><ellipse cx="35" cy="10" rx="10" ry="5"></ellipse></g></g>
+<path id="star" d="M0-12Q1 0 10 0Q1 1 0 12Q-2 1-10 0Q-2-1 0-12"></path>
+</defs>
+<ellipse cx="181" cy="219" rx="132" ry="11" fill="var(--pink)" opacity=".35"></ellipse>
+<g class="stars" fill="#f5b043"><use href="#star" x="55" y="56"></use><use href="#star" x="319" y="98"></use><use href="#star" x="22" y="154"></use><use href="#star" x="298" y="34"></use></g>
+<g fill="var(--red)"><use class="beat" href="#heart" x="174" y="40"></use><use href="#heart" transform="translate(216 44) scale(.45) rotate(24)"></use><use href="#heart" transform="translate(33 107) scale(.53) rotate(-24)"></use><use href="#heart" transform="translate(331 143) scale(.6) rotate(20)"></use></g>
+<g stroke="#502b25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M104 204Q38 231 44 183Q46 169 56 176Q63 179 61 191Q60 207 103 189Z" fill="#ffb56b"></path>
+<path d="M254 190Q299 212 299 176C303 156 326 176 312 200Q299 223 254 213Z" fill="#fff"></path>
+<path d="M74 201Q74 138 125 139Q181 140 181 214L88 217Q70 218 74 201Z" fill="#ffbd78"></path>
+<path d="M182 214Q177 144 234 139Q282 143 284 200Q285 218 263 217Z" fill="#fff"></path>
+<g class="float">
+<g transform="rotate(9 123 119)"><path d="M62 105Q61 70 72 56Q82 51 109 75Q124 71 145 74Q165 51 174 58Q185 68 183 110C204 176 58 180 59 125Q59 113 62 105Z" fill="#ffbe78"></path>
+<path fill="#fff5de" stroke="none" d="M70 140Q65 120 98 114Q113 113 122 99Q132 115 149 115Q182 119 174 140Q156 158 121 157Q83 155 70 140Z"></path>
+<path fill="#ed8d71" stroke="none" d="M72 90L76 66L93 81ZM151 80L170 66L174 93Z"></path><path d="M111 78l4 8m10-10v12m14-11-4 9" stroke="#dc8142" stroke-width="6"></path>
+<use href="#face" x="125" y="115"></use><path d="M66 123l-18-3m19 11-14 5"></path></g>
+<g transform="rotate(-9 235 119)"><path d="M179 107Q177 66 188 56Q197 50 219 73Q234 70 253 74Q279 51 286 59Q297 71 295 110C319 177 173 177 176 124Z" fill="white"></path>
+<path fill="#ffb4b5" stroke="none" d="M187 91L191 65L207 81ZM263 82L282 68L286 93Z"></path><use href="#face" x="233" y="114"></use><path d="M291 122l18-4m-18 12 16 4"></path>
+<path d="M264 86Q238 63 244 93Q245 104 263 94Q279 111 283 95Q286 76 264 86Z" fill="var(--red)" stroke-width="3"></path><circle cx="264" cy="90" r="6" fill="var(--pink)" stroke-width="3"></circle></g></g>
+<g transform="rotate(-5 180 190)" stroke-width="3"><rect x="133" y="161" width="95" height="62" rx="6" fill="#ffe9d7"></rect><path d="M136 218L180 182L224 219M134 164L180 198L226 164" fill="#fff4e8"></path><use href="#heart" transform="translate(180 198) scale(.73)" fill="var(--red)" stroke="none"></use></g>
+<path d="M115 178C141 151 164 185 142 194Q129 199 117 190" fill="#ffc485"></path><path d="M246 179C225 153 202 182 220 192Q234 199 245 189" fill="#fff"></path>
+</g></svg></template>
+<script>
+const guest=false;
+const config={"from":"Саша","to":"","q":"Пойдёшь со мной на свидание?","note":"Хочу провести вечер с тобой.\nТолько ты, я и никакой спешки.","yes":"Да, хочу! ♥","no":"Нет","date":"","time":"18:30","places":"У моря, В кино, В кофейню, На прогулку","food":"Пицца, Суши, Паста, Десерт, Бургеры, Сюрприз","theme":"","image":""};
+
+const $=id=>document.getElementById(id),card=document.querySelector('article'),main=document.querySelector('main'),defaults={...config};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const low=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const list=k=>[...new Set(config[k].split(',').map(x=>x.trim().slice(0,42)).filter(Boolean))].slice(0,8);
+const val=k=>esc(config[k]||defaults[k]);
+const dateStr=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>dateStr(new Date());
+let state={},preview=false;
+function resetState(){
+const d=new Date();d.setDate(d.getDate()+1);
+state={date:config.date>=today()?config.date:dateStr(d),time:config.time||'18:30',place:'',food:[],comment:'',yes:true}
+}
+resetState();
+for(let j=0;j<26;j++){let i=document.createElement('i');i.innerText=j%3?'♡':'✦';i.style.cssText='left:'+Math.random()*98+'%;font-size:'+(12+Math.random()*28)+'px;--d:'+(14+Math.random()*18)+'s;animation-delay:-'+Math.random()*30+'s';$('sky').append(i)}
+function burst(n=26,x=innerWidth/2,y=innerHeight*.55){
+ if(low)return;
+ for(let j=0;j<n;j++){
+ const b=document.createElement('span');b.className='particle';b.textContent=['♥','✦','♡','✿'][j%4];
+ b.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(10+Math.random()*19)+'px;color:'+['var(--red)','var(--pink)','#efa633'][j%3];
+ document.body.append(b);
+ const dx=(Math.random()-.5)*Math.min(740,innerWidth),dy=-80-Math.random()*260;
+ b.animate([{transform:'translate(0,0) scale(.3)'},{transform:'translate('+dx*.65+'px,'+dy+'px) rotate(100deg)',offset:.5,opacity:1},{transform:'translate('+dx+'px,150px) rotate(270deg)',opacity:0}],{duration:850+Math.random()*1200,easing:'ease-out'}).onfinish=()=>b.remove()
+ }
+}
+const art=()=>config.image?'<img class=photo alt="Фото для тебя" src="'+esc(config.image)+'">':$('cats').innerHTML;
+const cap=t=>'<div class=cap>'+t+'</div>';
+const btn=(id,t,c='primary wide')=>'<button class="'+c+'" id="'+id+'">'+t+'</button>';
+const signature=()=>'<div class=signature>'+val('from')+'</div>';
+const on=(id,f)=>$(id).onclick=f;
+function show(html){
+ document.body.className=config.theme;
+ card.classList.remove('pass-mode');card.innerHTML='<div class=stage>'+html+'</div>'+(preview?'<small class=note>Предпросмотр · ответ не отправится</small>'+btn('leave','← В конструктор','plain'):'');
+ if(preview)on('leave',editor);
+ if((guest||preview)&&scrollY>0)scrollTo(0,0)
+}
+function letter(){
+ resetState();
+ show(cap('Личная почта')+'<div class="env float" id=env><div class=paper-slip>ПРИГЛАШЕНИЕ<b>Для тебя</b><span>♥</span></div><strong>♥</strong></div><h2>'+(config.to?val('to')+', это тебе!':'У тебя письмо!')+'</h2><p>Внутри кое-что важное для нас двоих.</p>'+btn('open','Открыть конверт &nbsp; →','primary wide cta')+signature());
+ const open=()=>{if($('open').disabled)return;$('open').disabled=true;$('env').className='env open';burst(15);setTimeout(ask,low?0:1050)};
+ on('open',open);on('env',open);$('env').style.cursor='pointer'
+}
+function ask(){
+ show(cap(config.to?'Для тебя, '+val('to'):'Только для тебя')+art()+'<h2>'+val('q')+'</h2><p>'+esc(config.note)+'</p><div class="answer-arena" id="arena">'+btn('yesBtn',val('yes'),'primary cta')+btn('noBtn',val('no'),'cta')+'</div><button id="dismiss" class="dismiss">Закрыть открытку</button>'+signature());
+ const arena=$('arena'),no=$('noBtn'),yes=$('yesBtn');
+ let last=0;
+ function evade(e,force=false){
+  const box=arena.getBoundingClientRect(),r=no.getBoundingClientRect(),y=yes.getBoundingClientRect();
+  const px=(e?.clientX??r.left+r.width/2)-box.left,py=(e?.clientY??r.top+r.height/2)-box.top;
+  if(!force&&Math.hypot(Math.max(r.left-(e.clientX),0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom))>32)return;
+  if(!force&&Date.now()-last<75)return;last=Date.now();
+  const maxX=Math.max(8,arena.clientWidth-no.offsetWidth-8),maxY=Math.max(8,arena.clientHeight-no.offsetHeight-8);
+  let choices=[];
+  for(let i=0;i<=6;i++)for(let j=0;j<=5;j++){
+   const x=8+(maxX-8)*i/6,z=8+(maxY-8)*j/5,w=no.offsetWidth,h=no.offsetHeight;
+   if(x<y.right-box.left+6&&x+w>y.left-box.left-6&&z<y.bottom-box.top+6&&z+h>y.top-box.top-6)continue;
+   const distance=Math.hypot(Math.max(x-px,0,px-x-w),Math.max(z-py,0,py-z-h));
+   choices.push({x,z,score:distance+Math.random()*12});
+  }
+  choices.sort((a,b)=>b.score-a.score);
+  const best=choices[0];if(best){no.style.right='auto';no.style.left=best.x+'px';no.style.top=best.z+'px'}
+ }
+ arena.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')evade(e)});
+ no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')evade(e,true)});
+ no.addEventListener('pointerdown',e=>{e.preventDefault();evade(e,true)});
+ no.addEventListener('click',e=>{e.preventDefault();evade(null,true)});
+ window.addEventListener('resize',()=>{if(!no.isConnected)return;no.style.left='auto';no.style.right='10px';no.style.top='12px'},{once:true});
+ on('yesBtn',()=>{state.yes=true;burst();when()});
+ on('dismiss',()=>{show(cap('Личная почта')+'<h2>До скорого!</h2><p>Открытку можно открыть снова в любое время.</p>'+btn('reopen','Открыть снова','primary wide'));on('reopen',letter)});
+}
+const nav=(title='Дальше →')=>'<small id=error role=alert class=note></small>'+btn('next',title)+btn('back','← Назад','plain');
+function validTime(){return state.date&&state.time&&new Date(state.date+'T'+state.time)>new Date()}
+function when(){
+ show(cap('01 / 04 · Дата')+'<h2>Когда увидимся?</h2><p>Выбери удобный день и время.</p><div class=calendar><label>Дата встречи<input type=date id=day min="'+today()+'" value="'+esc(state.date)+'"></label><label>Время встречи<input type=time id=hour value="'+esc(state.time)+'"></label></div>'+nav());
+ on('back',ask);on('next',()=>{state.date=$('day').value;state.time=$('hour').value;if(!validTime())return $('error').innerText='Выбери дату и время в будущем.';pick(false)})
+}
+function icon(s){return [['мор','🌊'],['кино','🎬'],['коф','☕'],['прог','🌿'],['пиц','🍕'],['суш','🍣'],['паст','🍝'],['дес','🍰'],['бург','🍔'],['сюр','🎁'],['парк','🌳'],['рест','🍽️'],['чай','🍵'],['ролл','🍣'],['морож','🍦']].find(p=>s.toLowerCase().includes(p[0]))?.[1]||'💗'}
+function pick(food){
+ let arr=list(food?'food':'places');
+ show(cap(food?'03 / 04 · Меню':'02 / 04 · Место')+'<h2>'+(food?'Что попробуем?':'Куда пойдём?')+'</h2><p>'+(food?'Можно выбрать несколько блюд.':'Выбери один вариант.')+'</p><div class=options>'+arr.map((x,i)=>btn('o'+i,'<span>'+icon(x)+'</span>'+esc(x),'')).join('')+'</div>'+nav(food?'Проверить ответ →':'Дальше →'));
+ const active=x=>food?state.food.includes(x):state.place===x;
+ function sync(){arr.forEach((x,i)=>{let b=$('o'+i);b.classList.toggle('on',active(x));b.setAttribute('aria-pressed',active(x))})}
+ arr.forEach((x,i)=>on('o'+i,e=>{if(food)state.food=active(x)?state.food.filter(t=>t!==x):[...state.food,x];else state.place=x;sync();$('error').innerText='';if(active(x))burst(4,e.clientX,e.clientY)}));sync();
+ on('back',food?()=>pick(false):when);on('next',()=>{if(!arr.some(active))return $('error').innerText='Сначала выбери вариант.';food?review():pick(true)})
+}
+const details=()=>state.yes?'📅  '+new Date(state.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+' в '+state.time+'\n📍  '+state.place+'\n🍴  '+state.food.join(', '):'Спасибо за приглашение, но нет.';
+function review(){
+ show(cap('04 / 04 · Ответ')+'<h2>Всё верно?</h2><div class=ticket>'+esc(details())+'</div><label>Пара слов от тебя<textarea id=comment maxlength=220 placeholder="Если хочешь…" rows=2>'+esc(state.comment)+'</textarea></label>'+'<small>Выбранные дата, время, место и меню будут отправлены автору в Telegram.</small>'+nav('Отправить ответ и получить билет ♥'));
+ $('comment').oninput=e=>state.comment=e.target.value;on('back',()=>pick(true));
+ on('next',()=>{if(!validTime()){when();$('error').innerText='Выбери время в будущем.';return}showPass(true)});
+}
+function showPass(autoSend=false){
+ const number=state.passNumber??=(Math.floor(100000+Math.random()*900000));
+ const d=new Date(state.date+'T12:00').toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}).replaceAll('.',' / ');
+ let bars='',x=0,seed=number;while(x<276){seed=(seed*1664525+1013904223)>>>0;const w=1+(seed%4);bars+='<rect x="'+x+'" y="0" width="'+w+'" height="52"/>';x+=w+1+((seed>>>9)%3)}
+ const heart='<svg class=pass-heart viewBox="0 0 64 64" aria-hidden=true><path d="M32 57C21 48 5 37 5 22 5 6 22 2 32 15 42 2 59 6 59 22 59 37 43 48 32 57Z"/></svg>';
+ show('<div class=pass-back></div><section class=date-pass aria-label="Билет на свидание"><div class=pass-head><span>Да, свидание</span><span>№ '+number+'</span></div><div class=pass-tag>Пригласительный · один вечер</div><h2 class=pass-title>Билет на<em>свидание</em></h2><div class=pass-sub>На двоих · Admit two</div>'+heart+'<div class=pass-fields><div class=pass-field><span>Дата</span><strong>'+esc(d)+'</strong></div><div class=pass-field><span>Время</span><strong>'+esc(state.time)+'</strong></div></div><div class=pass-program><div class=pass-tag style="margin:0 0 4px">В программе вечера</div><div class=program-chip>♥ '+esc(state.place)+'</div><p class=pass-menu>'+esc(state.food.join(' · '))+'</p></div><div class=pass-stub><svg class=pass-barcode viewBox="0 0 280 52" preserveAspectRatio="none" role=img aria-label="Декоративный штрихкод">'+bars+'</svg><div class=pass-foot><span>Да, свидание '+String(number).slice(-4)+'</span><span>Admit two · '+new Date(state.date+'T12:00').getFullYear()+'</span></div></div></section><div class=pass-actions>Сохрани этот билет ✨'+btn('printPass','Сохранить / распечатать','primary wide cta')+(preview?'':btn('send','Отправить ответ автору','wide'))+'<small id=sendstatus class=note role=status></small>'+btn('editPass','← Изменить выбор','plain')+'</div>');
+ card.classList.add('pass-mode');burst(55);on('printPass',()=>window.print());on('editPass',review);
+ if(!preview){
+  const fingerprint=JSON.stringify([state.date,state.time,state.place,state.food,state.comment]);
+  if(state.fingerprint!==fingerprint){state.fingerprint=fingerprint;state.id=undefined;state.delivered=false}
+  const b=$('send'),s=$('sendstatus'),edit=$('editPass');
+  const sendAnswer=async()=>{
+   if(state.delivered){b.disabled=true;b.textContent='Ответ отправлен ♥';s.textContent='Telegram подтвердил доставку.';return}
+   if(b.disabled)return;
+   b.disabled=true;edit.disabled=true;b.textContent='Отправляю…';s.textContent='Отправляю выбранные данные в Telegram…';
+   try{await deliver();state.delivered=true;s.textContent='Telegram подтвердил доставку ♥';b.textContent='Ответ отправлен ♥'}
+   catch{b.disabled=false;b.textContent='Повторить отправку';s.textContent='Доставка ещё не подтверждена. Приёмник Telegram должен быть на связи. Нажми повторить, когда он открыт.'}
+   finally{edit.disabled=false}
+  };
+  on('send',sendAnswer);if(autoSend||state.delivered)sendAnswer();
+ }
+}
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+async function deliver(){
+ const pub=await crypto.subtle.importKey('jwk',{"kty":"RSA","n":"u2PzBTJyR9g3j99VAWyRxSSU2LHmkAWoul5fOrCVra0BdMTQ7OUzX5neDjYZ7zdrONp11IPG5hyzFeiMep2A3rwq1wl9N1RtYBcIIfgmYBkxeGqtKu_P-taMCOAr1Z4YL-DJn_s-SeJnm49wKg4BeRtL-MwyZRYilvLQduQ9yKn_h9epji-U9PHDj688u8pMeqNtJhyteJyjwjbzq49nrQZ5Ap8nXzwSB2QbLDJIe35tRtzH18qaeKSRo4-w_mxQfwN5pXNsqJLDXnQI6iW_fDannzuQ7BM7PyA_f06CXzJvrSipqxZqv_L2VcVDwcEpME_ZxFrWOVQ9w1UXegoSiw","e":"AQAB"},{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const text=(config.to?'Приглашение для '+config.to+'\n':'')+(state.yes?'Да! ♥\n':'')+details()+(state.comment.trim()?'\n💬  '+state.comment.trim():'');
+ state.id??=crypto.randomUUID();const ack=crypto.randomUUID();const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({text,ack,id:state.id})));
+ const box=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',key));
+
+ const payload=['D1',b64(box),b64(iv),b64(encrypted)].join('.');
+ await new Promise((resolve,reject)=>{
+ let stop=()=>{},retry,timer,republish,done=false;
+ const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(retry);clearInterval(republish);stop();ok?resolve():reject(Error('Нет подтверждения Telegram'))};
+ const connect=()=>{if(done)return;clearInterval(republish);stop=pipe(channel+'/ack/'+state.id,pub=>{const fire=()=>pub(channel+'/in',payload);fire();republish=setInterval(fire,4000)},(path,s)=>{if(s===ack)finish(true)},()=>{clearInterval(republish);if(!done)retry=setTimeout(connect,1200)})};
+ timer=setTimeout(()=>finish(false),35000);connect();
+ })
+}
+const broker='wss://broker.emqx.io:8084/mqtt',channel='vdvoem/v2440c94fc794b3c7745091508b6169aac1c40d6bb189e';
+const encode=s=>Array.from(new TextEncoder().encode(s)),decode=x=>new TextDecoder().decode(x);
+function field(s){const a=encode(s);return [a.length>>8,a.length&255,...a]}
+function pipe(path,ready,got,closed){
+ const ws=new WebSocket(broker,'mqtt');ws.binaryType='arraybuffer';
+ let buf=new Uint8Array(),ping,timeout=setTimeout(()=>ws.close(),15000);
+ function send(type,data){
+ if(ws.readyState!==1)return;
+ let n=data.length,out=[type];do{let a=n%128;n=Math.floor(n/128);out.push(a+(n?128:0))}while(n);
+ ws.send(new Uint8Array([...out,...data]))
+ }
+ function pub(topic,s,retain=false){send(retain?49:48,[...field(topic),...encode(s)])}
+ ws.onopen=()=>send(16,[...field('MQTT'),4,2,0,150,...field('dv'+crypto.randomUUID().slice(0,19))]);
+ ws.onmessage=e=>{
+ const a=new Uint8Array(e.data);if(a.length+buf.length>65535)return ws.close();
+ let b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+ while(buf.length>=2){
+ let h=buf[0],j=1,n=0,m=1,v;
+ do{if(j===buf.length)return;if(j>4)return ws.close();v=buf[j++];n+=(v&127)*m;m*=128}while(v&128);
+ if(buf.length<j+n)return;
+ const p=buf.slice(j,j+n);buf=buf.slice(j+n);
+ if(h===32&&p[1]===0)send(130,[0,1,...field(path),0]);
+ if(h===144&&p[2]===0){clearTimeout(timeout);ping=setInterval(()=>send(192,[]),45000);ready(pub)}
+ if(h>>4===3){const l=2+p[0]*256+p[1];got(decode(p.slice(2,l)),decode(p.slice(l)),pub)}
+ }
+ };
+ ws.onclose=()=>{clearTimeout(timeout);clearInterval(ping);closed()};
+ return ()=>ws.close()
+}
+
+
+//editor-start
+const side=document.querySelector('aside');
+const original='<!doctype html>\n'+document.documentElement.outerHTML.replace(/<div id="sky"[^>]*>.*?<\/div>/,'<div id="sky" aria-hidden=true></div>');
+function editor(){
+ preview=false;side.hidden=false;main.className='editing';ask();
+ on('yesBtn',()=>{preview=true;side.hidden=true;main.className='';resetState();state.yes=true;when()})
+}
+function check(){
+ for(const k of ['places','food'])if(!list(k).length||config[k].split(',').filter(x=>x.trim()).length>8){$('msg').innerText='Укажи от 1 до 8 вариантов места и еды.';return false}
+ if(config.date&&config.date<today()){$('msg').innerText='Укажи сегодняшнюю или будущую дату.';return false}return true
+}
+if(!guest){
+ for(const k in config)if(k!=='image'){
+ $(k).value=config[k];$(k).oninput=e=>{config[k]=e.target.value;editor();$('msg').innerText=''}
+ }
+ $('date').min=today();
+ on('try',()=>{if(!check())return;side.hidden=true;main.className='';preview=true;letter()});
+ on('reset',()=>{config.image='';$('photo').value='';editor()});
+ $('photo').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+ if(file.size>10485760)throw Error();
+ const img=await createImageBitmap(file),c=document.createElement('canvas'),s=Math.min(1,1050/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);config.image=c.toDataURL('image/jpeg',.87);img.close();editor();$('msg').innerText='Фото добавлено'
+ }catch{$('msg').innerText='Нужна картинка JPEG, PNG или WebP до 10 МБ.'}
+ };
+ on('save',()=>{
+ if(!check())return;
+ const src=original.replace(/<!--editor-->[\s\S]*?<!--end-->/g,'').replace(/\/\/editor-start[\s\S]*?\/\/editor-end/g,'').replace('const guest=false','const guest=true').replace(/const config=.*?;\n/,()=> 'const config='+JSON.stringify(config).replaceAll('<','\\u003c')+';\n');
+ const a=document.createElement('a');a.download='Date.html';a.href=URL.createObjectURL(new Blob([src],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('msg').innerText='Отправь скачанный Date.html и попроси открыть его в браузере.'
+ });editor()
+}
+//editor-end
+if(guest)letter();
+</script></body></html>

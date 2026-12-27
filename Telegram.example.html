@@ -1,0 +1,112 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=referrer content=no-referrer><title>Давай вдвоём · Приёмник</title>
+<style>
+*{box-sizing:border-box}body{background:#fff3eb;color:#532025;font:16px/1.55 'Segoe UI',sans-serif;margin:0;padding:5vh 14px;display:grid;min-height:100svh;place-items:center}main{width:min(100%,510px);background:#fffdf8;padding:clamp(20px,5vw,42px);box-shadow:0 15px 60px #87252618;border-radius:28px;border:1px solid #f1d5ce}b,a{color:#b62742}b{letter-spacing:2px;font-size:12px}h1{font:italic bold 38px Georgia;margin:16px 0}input,button{font:inherit;border:1px solid #e3c4be;padding:13px;border-radius:12px}input[type=password],button{width:100%;margin:6px 0}button{background:#b62742;color:white;font-weight:bold;cursor:pointer}small,label{font-size:14px}#status{background:#fff0e8;border-radius:14px;padding:14px;font-weight:650}#status.ok{background:#e3f6e9;color:#21523a}hr{border:0;border-top:1px dashed #dcbdb8;margin:24px 0}#off{background:none;color:#a42b3b}#event{white-space:pre-line}
+</style><main><b>♥ &nbsp; ДАВАЙ ВДВОЁМ</b><h1>Ответы в Telegram</h1><a href="https://t.me/Vdvoem_Alex_7k28_bot" target="_blank" rel="noreferrer">@Vdvoem_Alex_7k28_bot ↗</a>
+<p id=status role=status>Подключи бота к этому браузеру</p>
+<form id=f><p>Введи токен этого бота из <a href="https://t.me/BotFather" target="_blank" rel="noreferrer">BotFather</a>. При первой привязке отправь своему боту сообщение <strong>Вдвоём YOUR_PAIRING_CODE</strong>.</p><input id=token type=password placeholder="Токен Telegram-бота" autocomplete=off required aria-label="Токен Telegram-бота"><label><input id=save type=checkbox checked> Запомнить на этом компьютере</label><button>Подключить бота</button></form>
+<details id=manual><summary>Указать свой ID вручную</summary><input id=uid inputmode=numeric placeholder="Личный Telegram ID"><p id=person></p></details>
+<div id=event></div><hr><small>Оставь вкладку открытой, а компьютер включённым. Ответы шифруются в открытке и поступают через EMQX. Если вкладка закрыта или компьютер уснул, попроси отправить ответ повторно. Этот файл оставь у себя.</small>
+<p><button id=off hidden>Отключить и забыть токен</button></p></main>
+<script>
+const $=id=>document.getElementById(id),topic='YOUR_TOPIC',priv=null,keyName='dv-'+topic;
+let token='',chat='',source,timer,seen=new Set(),queue=Promise.resolve(),active=false;
+const statusText=(msg,ok=false)=>{$('status').textContent=msg;$('status').className=ok?'ok':''};
+const un64=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0));
+const rsa=priv?crypto.subtle.importKey('jwk',priv,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']):null;
+function load(s){try{return JSON.parse(localStorage.getItem(keyName+s))}catch{return null}}
+function store(s,v){try{localStorage.setItem(keyName+s,JSON.stringify(v))}catch{}}
+async function api(method,data={}){
+ const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',body:new URLSearchParams(data),signal:AbortSignal.timeout(15000),credentials:'omit',redirect:'error'});
+ const a=await r.json();if(!a.ok)throw Error('Telegram '+r.status);return a.result
+}
+async function send(text){await api('sendMessage',{chat_id:chat,text,disable_web_page_preview:'true'})}
+function handle(m,pub){
+ if(m.event!=='message'||!m.message?.startsWith('D1.'))return;
+ queue=queue.then(async()=>{
+ if(!active)return;
+ let x;
+ try{
+ const [,box,iv,ct]=m.message.split('.');
+ const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},await rsa,un64(box));
+ const aes=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ x=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(iv)},aes,un64(ct))));
+ if(!x||!/^[a-f0-9-]{36}$/.test(x.id)||!/^[a-f0-9-]{36}$/.test(x.ack)||typeof x.text!=='string'||x.text.length>1500||!x.text.length)return
+ }catch{return}
+ try{
+ if(!seen.has(x.id))await send('💌 Ответ на приглашение\n\n'+x.text);
+ seen.add(x.id);pub(channel+'/ack/'+x.id,x.ack);store('seen',[...seen].slice(-300));
+ $('event').textContent='Последний ответ доставлен в '+new Date().toLocaleTimeString('ru');
+ statusText('●  На связи с Telegram',true)
+ }catch{statusText('Telegram не принял ответ. Попроси повторить отправку.')}
+ })
+}
+const broker='wss://broker.emqx.io:8084/mqtt',channel='vdvoem/YOUR_TOPIC';
+const encode=s=>Array.from(new TextEncoder().encode(s)),decode=x=>new TextDecoder().decode(x);
+function field(s){const a=encode(s);return [a.length>>8,a.length&255,...a]}
+function pipe(path,ready,got,closed){
+ const ws=new WebSocket(broker,'mqtt');ws.binaryType='arraybuffer';
+ let buf=new Uint8Array(),ping,timeout=setTimeout(()=>ws.close(),15000);
+ function send(type,data){
+ if(ws.readyState!==1)return;
+ let n=data.length,out=[type];do{let a=n%128;n=Math.floor(n/128);out.push(a+(n?128:0))}while(n);
+ ws.send(new Uint8Array([...out,...data]))
+ }
+ function pub(topic,s,retain=false){send(retain?49:48,[...field(topic),...encode(s)])}
+ ws.onopen=()=>send(16,[...field('MQTT'),4,2,0,150,...field('dv'+crypto.randomUUID().slice(0,19))]);
+ ws.onmessage=e=>{
+ const a=new Uint8Array(e.data);if(a.length+buf.length>65535)return ws.close();
+ let b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+ while(buf.length>=2){
+ let h=buf[0],j=1,n=0,m=1,v;
+ do{if(j===buf.length)return;if(j>4)return ws.close();v=buf[j++];n+=(v&127)*m;m*=128}while(v&128);
+ if(buf.length<j+n)return;
+ const p=buf.slice(j,j+n);buf=buf.slice(j+n);
+ if(h===32&&p[1]===0)send(130,[0,1,...field(path),0]);
+ if(h===144&&p[2]===0){clearTimeout(timeout);ping=setInterval(()=>send(192,[]),45000);ready(pub)}
+ if(h>>4===3){const l=2+p[0]*256+p[1];got(decode(p.slice(2,l)),decode(p.slice(l)),pub)}
+ }
+ };
+ ws.onclose=()=>{clearTimeout(timeout);clearInterval(ping);closed()};
+ return ()=>ws.close()
+}
+
+function connect(){
+ statusText('Подключаюсь к EMQX…');
+ source=pipe(channel+'/in',()=>statusText('●  На связи · жду ответ',true),(path,message,pub)=>handle({event:'message',message},pub),()=>{statusText('Связь прервалась. Повторяю подключение…');timer=setTimeout(connect,6000)})
+}
+async function start(saved){
+ if(active||!priv)return;
+ statusText('Связываюсь с Telegram…');
+ token=saved?.token||$('token').value.trim();
+ $('token').value='';
+ try{
+ if(!/^\d{7,}:[a-zA-Z0-9_-]{30,}$/.test(token))throw Error();
+ const me=await api('getMe');if(me.username.toLowerCase()!=='your_bot_username')throw Error();
+ chat=saved?.chat||load('chat');
+ if(!chat&&$('uid').value.trim()){
+ const id=$('uid').value.trim();
+ const info=await api('getChat',{chat_id:id});
+ if(info.type!=='private'||String(info.id)!==id)throw Error();
+ if($('person').dataset.id!==id){
+ $('person').textContent='Получатель — '+info.first_name+'. Если это ты, повтори подключение.';
+ $('person').dataset.id=id;statusText('Проверь имя получателя');return
+ }
+ chat=id;
+ }
+ if(!chat){
+ const updates=await api('getUpdates');
+ chat=updates.reverse().find(u=>u.message?.chat?.type==='private'&&u.message.text?.trim().endsWith('YOUR_PAIRING_CODE'))?.message.chat.id;
+ if(!chat){statusText('Напиши боту «Вдвоём YOUR_PAIRING_CODE», затем подключись ещё раз. Событий получено ' + updates.length + '.');return}
+ }
+ if(!saved)await send('💌 Давай вдвоём\nПриёмник подключён. Сюда придут ответы на приглашения.');
+ store('chat',chat);
+ if(!saved&&$('save').checked)store('access',{token,chat});
+ seen=new Set(load('seen')||[]);active=true;
+ $('f').hidden=true;$('off').hidden=false;$('manual').hidden=true;
+ connect();
+ }catch(e){statusText('Не удалось подключить бота. Проверь токен и доступ к Telegram. '+(e.message.startsWith('Telegram ')?e.message:''));$('off').hidden=!saved}
+}
+$('f').onsubmit=e=>{e.preventDefault();start()};
+$('off').onclick=()=>{localStorage.removeItem(keyName+'access');location.reload()};
+if(!priv){statusText('Публичный шаблон: используй свой приватный файл приёмника.');f.hidden=true}else if(load('access'))start(load('access'))
+</script></html>
